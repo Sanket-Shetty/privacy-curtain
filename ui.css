@@ -1,0 +1,473 @@
+/* Privacy Curtain: one stylesheet for the popup and the settings page.
+   The look comes from the thing itself: a pleated fabric curtain on a steel rail, in the
+   muted teal of a clinic curtain, over a cool white room. The drape in the popup is the
+   only decoration and it is also the status display: it is down when the curtain is down. */
+
+:root {
+  color-scheme: light;
+  --room: #f3f7f6;
+  --panel: #ffffff;
+  --ink: #12262b;
+  --soft: #4f6469;
+  --line: #d5e0df;
+  --fabric: #2c7d86;
+  --fabric-deep: #1f5d65;
+  --fabric-pale: #d6e9e7;
+  --rail: #8d989f;
+  --live: #b8601b;
+  --font: 'Avenir Next', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  /* Chrome gives extension pages "font-size: 75%" on body; set the size outright. */
+  font-size: 14px;
+  background: var(--room);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fabric);
+  outline-offset: 2px;
+}
+
+/* ---------- the stage: a sample page with the curtain over it ---------- */
+
+.stage {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.stage .sample {
+  padding: 26px 20px 0;
+  color: var(--soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.stage .sample span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rail {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto 0;
+  height: 9px;
+  background: linear-gradient(#aab3b9, var(--rail) 55%, #747f86);
+}
+
+/* Pleats: each fold runs dark, mid, light, mid across 26px. */
+.drape {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto 0;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--fabric-deep) 0,
+    var(--fabric) 8px,
+    #4c9aa1 13px,
+    var(--fabric) 18px,
+    var(--fabric-deep) 26px
+  );
+  box-shadow: 0 3px 8px rgba(18, 38, 43, 0.22);
+  transition: height 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.stage[data-down='true'] .drape {
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drape {
+    transition: none;
+  }
+}
+
+/* ---------- popup ---------- */
+
+.popup {
+  width: 348px;
+}
+
+.popup main {
+  padding: 16px 20px 6px;
+}
+
+.status h1 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.status p {
+  margin-top: 5px;
+  color: var(--soft);
+}
+
+.status .live {
+  color: var(--live);
+  font-weight: 600;
+}
+
+.primary {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--fabric);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: var(--fabric-deep);
+}
+
+.primary[data-down='true'] {
+  background: var(--panel);
+  color: var(--fabric-deep);
+  box-shadow: inset 0 0 0 2px var(--fabric);
+}
+
+.primary[data-down='true']:hover {
+  background: var(--fabric-pale);
+}
+
+.hint {
+  margin-top: 9px;
+  color: var(--soft);
+  font-size: 12.5px;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--panel);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.group {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.group h2 {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--fabric);
+}
+
+.check small {
+  display: block;
+  color: var(--soft);
+  font-size: 12.5px;
+}
+
+.kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+}
+
+.plain {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plain:hover {
+  border-color: var(--fabric);
+  color: var(--fabric-deep);
+}
+
+.plain:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fabric-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.note {
+  color: var(--soft);
+  font-size: 12.5px;
+}
+
+.popup footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding: 11px 20px 13px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+/* ---------- settings page ---------- */
+
+.settings {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+
+.settings .masthead {
+  position: relative;
+  margin: 0 -24px 34px;
+  padding: 52px 24px 26px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.settings .masthead .drape {
+  height: 30px;
+}
+
+.settings h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.settings .masthead p {
+  max-width: 54ch;
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.settings section {
+  margin-top: 34px;
+}
+
+.settings h2 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.settings section > p {
+  max-width: 62ch;
+  margin-top: 5px;
+  color: var(--soft);
+}
+
+.settings .body {
+  margin-top: 14px;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.steps li {
+  padding: 12px 14px;
+  border-left: 3px solid var(--fabric);
+  background: var(--panel);
+}
+
+.steps b {
+  display: block;
+}
+
+.steps span {
+  color: var(--soft);
+}
+
+.add {
+  display: flex;
+  gap: 8px;
+}
+
+.add input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.add input:focus {
+  outline: 2px solid var(--fabric);
+  outline-offset: 0;
+  border-color: var(--fabric);
+}
+
+.list {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.list li small {
+  color: var(--soft);
+}
+
+.empty {
+  margin-top: 10px;
+  color: var(--soft);
+}
+
+.error {
+  margin-top: 6px;
+  color: #a4321f;
+  font-size: 13px;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choice label {
+  flex: 1 1 220px;
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  cursor: pointer;
+  align-items: flex-start;
+}
+
+.choice label:has(input:checked) {
+  border-color: var(--fabric);
+  box-shadow: inset 0 0 0 1px var(--fabric);
+}
+
+.choice input {
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: var(--fabric);
+}
+
+.choice small {
+  display: block;
+  color: var(--soft);
+}
+
+.swatch {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.swatch.blur {
+  color: transparent;
+  text-shadow: 0 0 0.42em rgb(118, 126, 134), 0 0 0.42em rgb(118, 126, 134);
+}
+
+.swatch.bar {
+  color: transparent;
+  background: #24343b;
+}
+
+.limits {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--soft);
+  max-width: 62ch;
+}

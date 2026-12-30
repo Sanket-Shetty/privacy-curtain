@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Curtain settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <div class="settings">
+    <header class="masthead">
+      <div class="rail"></div>
+      <div class="drape"></div>
+      <h1>Privacy Curtain</h1>
+      <p>Hides sensitive details on web pages while your screen is shared or recorded. It works as installed; everything on this page is optional.</p>
+    </header>
+
+    <section>
+      <h2>How the curtain drops</h2>
+      <ul class="steps">
+        <li>
+          <b>By itself, for meetings in Chrome</b>
+          <span>When you share your screen from Google Meet, Teams or Zoom in a Chrome tab, every tab is covered until the share stops.</span>
+        </li>
+        <li>
+          <b>With one press, for desktop apps</b>
+          <span id="shortcutLine">Chrome cannot see the Zoom app, Loom, OBS or QuickTime. Before sharing from those, click the toolbar icon or press the shortcut.</span>
+        </li>
+        <li>
+          <b>Peek at one item</b>
+          <span>Hold Alt (Option on a Mac) and click a hidden item to show it. Do the same again to hide it. Hovering never shows anything.</span>
+        </li>
+      </ul>
+      <div class="body">
+        <label class="check">
+          <input type="checkbox" id="auto">
+          <span>Drop the curtain when a share starts in Chrome<small>Turn this off to use only the switch.</small></span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>What gets hidden</h2>
+      <p>These are found by their shape, on your computer. Nothing is sent anywhere.</p>
+      <div class="body" id="kinds"></div>
+    </section>
+
+    <section>
+      <h2>Your own words</h2>
+      <p>Client names, project names, your address: anything listed here is hidden wherever it appears, in capitals or not.</p>
+      <form class="add body" id="wordForm">
+        <input id="wordInput" type="text" autocomplete="off" aria-label="A word or phrase to hide" placeholder="A word or phrase">
+        <button class="plain" type="submit">Add word</button>
+      </form>
+      <p class="error" id="wordError" hidden></p>
+      <ul class="list" id="words"></ul>
+      <p class="empty" id="wordsEmpty">No words added yet.</p>
+    </section>
+
+    <section>
+      <h2>Sites that are always hidden</h2>
+      <p>These stay covered whenever they are open, shared or not. Good for an inbox or a bank.</p>
+      <form class="add body" id="siteForm">
+        <input id="siteInput" type="text" autocomplete="off" aria-label="A site to always hide" placeholder="mail.google.com">
+        <button class="plain" type="submit">Add site</button>
+      </form>
+      <p class="error" id="siteError" hidden></p>
+      <ul class="list" id="sites"></ul>
+      <p class="empty" id="sitesEmpty">No sites added yet. You can also tick "Always hide" in the popup while on a site.</p>
+    </section>
+
+    <section>
+      <h2>Areas you picked</h2>
+      <p>Parts of a page you chose with "Hide an area on this page" in the popup. They are blurred on that site whenever the curtain is down.</p>
+      <ul class="list" id="areas"></ul>
+      <p class="empty" id="areasEmpty">No areas picked yet.</p>
+    </section>
+
+    <section>
+      <h2>How hidden text looks</h2>
+      <div class="choice body">
+        <label>
+          <input type="radio" name="look" value="blur">
+          <span>Blurred<small>Soft, and the page keeps its shape.</small><span class="swatch blur">maya@northwind.example</span></span>
+        </label>
+        <label>
+          <input type="radio" name="look" value="bar">
+          <span>Solid bar<small>Nothing of the text shows through.</small><span class="swatch bar">maya@northwind.example</span></span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>What it cannot hide</h2>
+      <ul class="limits">
+        <li>Anything outside Chrome's web pages: other apps, your desktop, notifications, and Chrome's own pages such as Settings.</li>
+        <li>Text drawn as a picture, including images, PDFs opened in Chrome, and the writing area of Google Docs and Sheets. Pick the area to blur it instead.</li>
+        <li>Page titles on tabs, and addresses in the address bar.</li>
+        <li>A detail it does not recognise. Add it to your own words, or pick the area.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="lib/state.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Curtain sample page</title>
+  <style>
+    body { max-width: 760px; margin: 32px auto; padding: 0 20px; font: 15px/1.55 system-ui, sans-serif; color: #1c2529; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    h2 { font-size: 16px; margin: 26px 0 8px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { text-align: left; padding: 6px 10px; border-bottom: 1px solid #dde3e5; }
+    pre { padding: 12px; background: #1c2529; color: #e6edef; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+    label { display: block; margin: 8px 0; }
+    input { font: inherit; padding: 6px 8px; width: 260px; }
+    button { font: inherit; padding: 7px 12px; }
+    .balance { display: inline-block; padding: 14px 18px; background: #eef4f3; border-radius: 6px; }
+    .gradient { background: linear-gradient(90deg, #2c7d86, #b8601b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+    .outline { -webkit-text-stroke: 1px #b8601b; color: transparent; font-weight: 700; font-size: 18px; }
+    ::selection { color: #fff; background: #b8601b; }
+    .note { color: #5b6a70; }
+  </style>
+</head>
+<body>
+  <h1>Northwind customer record</h1>
+  <p class="note">A made-up page for trying Privacy Curtain. Every detail on it is invented. Nothing here should be hidden: order 48213, updated 2026-12-30 14:22:10, server 192.168.100.200.</p>
+
+  <h2>Contact</h2>
+  <table>
+    <tr><th>Name</th><td>Maya Rao</td></tr>
+    <tr><th>Email</th><td id="email">maya.rao@northwind.example</td></tr>
+    <tr><th>Phone</th><td id="phone">+1 (415) 555-0134</td></tr>
+    <tr><th>Mobile</th><td>+91 98765 43210</td></tr>
+    <tr><th>Client</th><td id="client">Falcon Logistics</td></tr>
+  </table>
+
+  <h2>Billing</h2>
+  <p>Card on file: <span id="card">4242 4242 4242 4242</span>, expires 12/29. Refunds go to <span id="iban">GB82 WEST 1234 5698 7654 32</span>.</p>
+  <p>Account number: 004512 889</p>
+  <p class="balance" id="balance">Current balance <b>$12,480.50</b></p>
+  <p>Styled text: <span class="gradient" id="gradient">billing@northwind.example</span> and <span class="outline" id="outline">ops@northwind.example</span></p>
+
+  <h2>Developer settings</h2>
+  <pre id="code">STRIPE_KEY=sk_live_51HabcDEFghiJKLmnoPQRstu
+GITHUB_TOKEN=ghp_abcdefghijklmnopqrstuvwxyz0123456789
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1gFWFOEjXk</pre>
+
+  <h2>Form</h2>
+  <label>Full name <input id="name" name="full_name" value="Maya Rao"></label>
+  <label>Password <input id="password" type="password" value="hunter2-not-real"></label>
+  <label>Card number <input id="cardField" name="card_number" autocomplete="cc-number" value="4242 4242 4242 4242"></label>
+  <label>Notes <input id="notes" name="notes" placeholder="Type an email address here"></label>
+
+  <h2>Inside a component and a frame</h2>
+  <div id="widget"></div>
+  <iframe id="frame" title="Embedded note" style="width: 100%; height: 60px; border: 1px solid #dde3e5" srcdoc="<p style='font: 15px system-ui; margin: 16px'>Embedded: support@northwind.example</p>"></iframe>
+
+  <h2>Content that arrives later</h2>
+  <p><button id="add" type="button">Add a new message</button></p>
+  <ul id="messages"></ul>
+
+  <h2>Screen sharing</h2>
+  <p><button id="share" type="button">Start a share</button> <button id="stop" type="button" disabled>Stop the share</button> <span id="shareStatus" class="note">Not sharing.</span></p>
+
+  <script>
+    // A web component with its own shadow root, as many modern sites use.
+    const root = document.getElementById('widget').attachShadow({ mode: 'open' });
+    root.innerHTML = '<p id="inner">Component: accounts@northwind.example and <input id="pin" name="pin" value="4921" style="width: 80px"></p>';
+
+    let n = 0;
+    document.getElementById('add').addEventListener('click', () => {
+      n += 1;
+      const li = document.createElement('li');
+      li.textContent = `Message ${n} from customer${n}@falcon.example, call 415-555-01${String(n).padStart(2, '0')}`;
+      document.getElementById('messages').append(li);
+    });
+
+    let stream = null;
+    const status = document.getElementById('shareStatus');
+    const ended = () => {
+      stream = null;
+      status.textContent = 'Not sharing.';
+      document.getElementById('stop').disabled = true;
+    };
+    document.getElementById('share').addEventListener('click', async () => {
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+        status.textContent = 'Sharing.';
+        document.getElementById('stop').disabled = false;
+        stream.getVideoTracks()[0].addEventListener('ended', ended);
+      } catch (error) {
+        status.textContent = `Share not started: ${error.name}.`;
+      }
+    });
+    document.getElementById('stop').addEventListener('click', () => {
+      stream?.getTracks().forEach((track) => track.stop());
+      ended();
+    });
+  </script>
+</body>
+</html>

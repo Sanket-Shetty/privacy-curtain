@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Privacy Curtain</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <div class="stage" id="stage" data-down="false" aria-hidden="true">
+    <div class="rail"></div>
+    <div class="drape"></div>
+    <div class="sample">
+      Invoice for <span>maya.rao@northwind.example</span><br>
+      Call <span>+1 (415) 555-0134</span><br>
+      Card <span>4242 4242 4242 4242</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="status" aria-live="polite">
+      <h1 id="headline">The curtain is up</h1>
+      <p id="reason"></p>
+    </div>
+
+    <button class="primary" id="toggle" type="button">Drop the curtain</button>
+    <p class="hint" id="shortcut"></p>
+
+    <section class="group" id="page">
+      <h2 id="pageTitle">This page</h2>
+      <p class="note" id="count"></p>
+      <label class="check">
+        <input type="checkbox" id="site">
+        <span>Always hide on <b id="siteName"></b><small>Stays covered even when you are not sharing.</small></span>
+      </label>
+      <p style="margin-top: 8px">
+        <button class="plain" id="pick" type="button">Hide an area on this page</button>
+      </p>
+      <p class="note" id="areas" style="margin-top: 8px" hidden>
+        <span id="areaCount"></span>
+        <button class="link" id="clearAreas" type="button">Remove</button>
+      </p>
+    </section>
+
+    <p class="note group" id="noPage" hidden>Chrome keeps extensions out of this page, so nothing on it can be hidden. Reload the tab if it was open before Privacy Curtain was installed.</p>
+
+    <section class="group">
+      <h2>What gets hidden</h2>
+      <div class="kinds" id="kinds"></div>
+      <p class="hint">To look at one hidden item, hold <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) and click it.</p>
+    </section>
+  </main>
+
+  <footer>
+    <label class="check" style="padding: 0">
+      <input type="checkbox" id="auto">
+      <span>Drop when a share starts in Chrome</span>
+    </label>
+    <button class="link" id="settings" type="button">Settings</button>
+  </footer>
+
+  <script src="lib/state.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
